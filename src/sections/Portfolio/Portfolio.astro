@@ -1,0 +1,15 @@
+---
+import { HorizontalScene } from './HorizontalScene';
+
+const projects = [
+  { id: '1', title: 'Neon Pulse', category: 'Web App', color: '#111' },
+  { id: '2', title: 'Aerospace', category: 'Landing Page', color: '#1a1a1a' },
+  { id: '3', title: 'Cyber Punk', category: 'Creative', color: '#222' },
+  { id: '4', title: 'Minimalist', category: 'E-commerce', color: '#0f0f0f' },
+  { id: '5', title: 'Future AI', category: 'Platform', color: '#181818' },
+];
+---
+
+<section id="portfolio">
+  <HorizontalScene client:load projects={projects} />
+</section>

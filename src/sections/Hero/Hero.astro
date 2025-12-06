@@ -1,0 +1,40 @@
+---
+import { HeroScene } from './HeroScene';
+import { Image } from 'astro:assets';
+// Убедитесь, что файл существует, или закомментируйте эти строки
+// import bgImage from '@/assets/images/hero-bg.jpg';
+
+interface Props {
+  heading: string;
+  subheading: string;
+}
+
+const { heading, subheading } = Astro.props;
+---
+
+<section class="relative w-full h-dvh overflow-hidden bg-[#202020]">
+  <div class="absolute inset-0 z-0">
+    <!-- <div class="absolute inset-0 bg-black/60 z-10"></div> <Image
+      src={bgImage}
+      alt="Creative Background"
+      class="object-cover w-full h-full opacity-80"
+      widths={[640, 1024, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    /> -->
+  </div>
+
+  <HeroScene
+    client:load
+    title={heading}
+    subtitle={subheading}
+    ctaText="Начать проект"
+  />
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+    <svg class="w-6 h-6 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+  </div>
+</section>

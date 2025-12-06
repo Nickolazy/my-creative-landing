@@ -1,0 +1,23 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/sections/Hero/Hero.astro';
+import Features from '@/sections/Features/Features.astro';
+import Portfolio from '@/sections/Portfolio/Portfolio.astro';
+---
+
+<Layout title="Creative Agency">
+  <main>
+    <Hero
+      heading="Digital Experience Beyond Reality"
+      subheading="Мы создаем веб-интерфейсы, которые задают новые стандарты."
+    />
+
+    <Features />
+
+    <Portfolio />
+
+    <div class="h-screen bg-white text-black flex items-center justify-center">
+      <h2 class="text-4xl font-bold">Footer / Contact</h2>
+    </div>
+  </main>
+</Layout>

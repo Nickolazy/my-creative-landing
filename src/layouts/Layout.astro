@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/inter'
+import '../styles/global.css'
+import Noise from '@/components/ui/Noise.astro'
+import { CustomCursor } from '@/components/ui/CustomCursor'
+
+interface Props {
+  title: string
+  description?: string
+  image?: string
+}
+
+const {
+  title,
+  description = "Разработка высокопроизводительных веб-интерфейсов",
+  image = "/og-default.jpg"
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="ru" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <meta name="theme-color" content="#0A0A0A" />
+  </head>
+
+  <body class="bg-[#0A0A0A] text-white antialiased overflow-x-hidden selection:bg-orange-500 selection:text-white">
+    <Noise />
+    <CustomCursor client:idle />
+    <slot />
+  </body>
+</html>

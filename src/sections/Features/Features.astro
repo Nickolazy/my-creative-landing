@@ -1,0 +1,40 @@
+---
+import { FeaturesScene } from './FeaturesScene';
+
+const featuresData = [
+  {
+    icon: "🚀",
+    title: "Astro Core",
+    desc: "Архитектура Islands позволяет загружать 0kb JavaScript по умолчанию, обеспечивая мгновенный старт."
+  },
+  {
+    icon: "💎",
+    title: "React Components",
+    desc: "Используем React только там, где нужна сложная интерактивность, сохраняя чистоту основного потока."
+  },
+  {
+    icon: "🎨",
+    title: "Tailwind CSS",
+    desc: "Утилитарный подход к стилизации позволяет создавать адаптивные интерфейсы без лишнего CSS бандла."
+  },
+  {
+    icon: "🎭",
+    title: "GSAP Animation",
+    desc: "Кинематографичные анимации 60fps, синхронизированные со скроллом и действиями пользователя."
+  },
+  {
+    icon: "📱",
+    title: "Mobile First",
+    desc: "Дизайн и логика разрабатываются сначала для мобильных устройств, масштабируясь на десктопы."
+  },
+  {
+    icon: "⚡",
+    title: "Vercel Edge",
+    desc: "Деплоймент в Edge Network обеспечивает минимальную задержку (TTFB) для пользователей по всему миру."
+  }
+];
+---
+
+<section id="features">
+  <FeaturesScene client:load features={featuresData} />
+</section>
